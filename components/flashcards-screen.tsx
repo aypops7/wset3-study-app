@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 
 import { flashcards, topics } from "@/data/content";
 import { useStudy } from "@/components/study-provider";
@@ -10,10 +9,9 @@ import { getCurrentJourneyStage, getJourneyStageById, getJourneyStageFlashcards 
 import { getCardProgress, getDueCards, getFilteredCards, getRecommendedCards, getTopicName } from "@/lib/study-engine";
 import { MasteryState } from "@/lib/types";
 
-export function FlashcardsScreen() {
+export function FlashcardsScreen({ stageId }: { stageId?: string }) {
   const { state, hydrated, reviewCard, toggleFavorite } = useStudy();
-  const searchParams = useSearchParams();
-  const stageFilter = getJourneyStageById(searchParams.get("stage"));
+  const stageFilter = getJourneyStageById(stageId ?? null);
   const [selectedTopic, setSelectedTopic] = useState("all");
   const [shuffle, setShuffle] = useState(false);
   const [studyToday, setStudyToday] = useState(!stageFilter);
@@ -35,7 +33,7 @@ export function FlashcardsScreen() {
   useEffect(() => {
     setIndex(0);
     setFlipped(false);
-  }, [selectedTopic, shuffle, studyToday, onlyFavorites, onlyDifficult, searchParams]);
+  }, [selectedTopic, shuffle, studyToday, onlyFavorites, onlyDifficult, stageId]);
 
   useEffect(() => {
     if (stageFilter) {

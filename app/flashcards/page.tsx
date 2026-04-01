@@ -1,5 +1,11 @@
 import { FlashcardsScreen } from "@/components/flashcards-screen";
 
-export default function FlashcardsPage() {
-  return <FlashcardsScreen />;
+export default async function FlashcardsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ stage?: string }>;
+}) {
+  const params = await searchParams;
+
+  return <FlashcardsScreen stageId={params.stage} />;
 }
